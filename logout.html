@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logging Out - Hills Of Glory Mabalacat</title>
+</head>
+<body>
+    <p>Logging out...</p>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script>
+        async function signOutAndReturn() {
+            const client = window.hogSupabaseClient;
+            if (!client) {
+                document.querySelector('p').textContent =
+                    'Supabase is not configured. Update supabase-config.js before signing out.';
+                return;
+            }
+            const { error } = await client.auth.signOut();
+            if (error) {
+                console.error('Unable to sign out of Supabase:', error);
+                document.querySelector('p').textContent = 'Could not sign out. Please try again.';
+                return;
+            }
+            window.location.replace('index.html');
+        }
+        signOutAndReturn();
+    </script>
+</body>
+</html>

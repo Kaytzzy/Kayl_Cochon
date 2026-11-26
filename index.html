@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hills Of Glory Mabalacat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- THEME COLORS --- */
+        :root {
+            --primary-green: #1f5b4d;
+            --dark-green: #163d33;
+            --accent-yellow: #f7c242;
+            --bg-color: #f4f7f6;
+            --text-dark: #333333;
+            --text-muted: #4a5568;
+            --surface-color: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --bg-color: #111827;
+            --text-dark: #e5e7eb;
+            --text-muted: #aab4c3;
+            --surface-color: #1f2937;
+            --border-color: #374151;
+            --dark-green: #a7d8c8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body { background-color: var(--bg-color); color: var(--text-dark); line-height: 1.6; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- 1. TOP CONTACT BAR (STICKY) --- */
+        .contact-top-bar {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #ddd;
+            padding: 8px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #555;
+            position: sticky;
+            top: 0;
+            z-index: 1001; 
+        }
+        .contact-info-top { display: flex; gap: 20px; align-items: center; }
+        .contact-info-top span { display: flex; align-items: center; gap: 5px; }
+        .contact-info-top i { color: #3b82f6; } 
+        .top-social-links { display: flex; gap: 15px; align-items: center; }
+        .top-social-links a { color: #888; font-size: 16px; transition: 0.3s; }
+        .top-social-links a:hover { color: var(--primary-green); }
+        .top-social-links .fa-facebook { color: #1877F2; } 
+        .top-social-links .fa-instagram { color: #E1306C; } 
+
+        /* --- AUTH BUTTONS --- */
+        .auth-links { display: flex; gap: 15px; margin-left: 20px; align-items: center; }
+        .auth-btn { color: var(--primary-green); font-weight: bold; text-decoration: none; }
+        .auth-btn.signup { background: var(--primary-green); color: #fff; padding: 4px 10px; border-radius: 4px; }
+        .auth-btn.signup:hover { background: var(--dark-green); }
+
+        /* --- 2. NAVIGATION (STICKY) --- */
+        .navbar {
+            background: var(--surface-color);
+            padding: 20px 0; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            position: sticky;
+            top: 0;
+            z-index: 1000; 
+        }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+        .logo { font-size: 24px; font-weight: 800; color: var(--dark-green); }
+        .nav-links { list-style: none; display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; transition: color 0.3s; padding-bottom: 5px; }
+        
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--primary-green); 
+            border-bottom: 3px solid var(--accent-yellow);
+        }
+        .nav-actions { display: flex; align-items: center; gap: 14px; }
+        .theme-toggle, .menu-toggle { border: 0; background: transparent; color: var(--text-dark); cursor: pointer; font-size: 18px; padding: 8px; }
+        .menu-toggle { display: none; }
+
+        /* Hero Section */
+        .hero {
+            position: relative; height: 80vh;
+            background: url('images/building.jpg') center/cover no-repeat;
+            display: flex; align-items: center; color: white;
+        }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(22, 61, 51, 0.8); }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero h2 { font-size: 48px; margin-bottom: 20px; font-weight: 700; }
+        .hero p { font-size: 18px; margin-bottom: 30px; line-height: 1.8; }
+
+        /* Buttons */
+        .btn-primary {
+            display: inline-block; background: var(--accent-yellow); color: var(--dark-green);
+            padding: 12px 30px; text-decoration: none; font-weight: bold;
+            border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s;
+        }
+        .btn-primary:hover { background: #e0a832; }
+        .full-width { width: 100%; }
+
+        /* Sections */
+        .section { padding: 80px 0; }
+        .bg-light { background: var(--surface-color); }
+        .text-center { text-align: center; }
+        .section h2 { font-size: 36px; margin-bottom: 20px; color: var(--dark-green); }
+        .section p { color: var(--text-muted); margin-bottom: 40px; }
+
+        /* Flex Row (Introduction) */
+        .flex-row { display: flex; align-items: center; gap: 50px; }
+        .text-content, .image-content { flex: 1; }
+        .image-content img { width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+        /* Grids */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        /* Cards */
+        .card { background: var(--surface-color); padding-bottom: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: left; transition: transform 0.3s; border-top: 4px solid var(--primary-green); }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; margin-bottom: 15px; }
+        .card h3 { padding: 0 20px; font-size: 18px; margin-bottom: 10px; color: var(--dark-green); }
+        .card p { padding: 0 20px; font-size: 14px; margin-bottom: 15px; }
+        .card .schedule { font-weight: bold; color: var(--text-dark); font-style: italic; }
+
+        .public-content-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; text-align: left; }
+        .public-content-card { min-width: 0; overflow: hidden; border: 1px solid var(--border-color); border-top: 4px solid var(--primary-green); border-radius: 12px; background: var(--surface-color); box-shadow: 0 8px 22px rgba(20, 50, 40, .08); }
+        .public-content-card h3 { margin-bottom: 8px; color: var(--dark-green); font-size: 19px; line-height: 1.35; }
+        .public-content-date { display: block; margin-bottom: 12px; color: var(--primary-green); font-size: 13px; font-weight: 700; }
+        .public-content-copy { margin: 0 !important; color: var(--text-muted); font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+        .public-content-card-body { padding: 20px; }
+        .public-content-location { margin: 0 0 10px !important; color: var(--text-dark); font-size: 14px; font-weight: 600; }
+        .content-status { margin: 24px 0 0 !important; color: var(--text-muted); text-align: center; }
+        .event-card { border: 1px solid var(--border-color); border-top: 0; transition: transform .2s ease, box-shadow .2s ease; }
+        .event-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(20, 50, 40, .16); }
+        .event-card-button { display: flex; width: 100%; height: 100%; flex-direction: column; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+        .event-card-button:focus-visible { outline: 3px solid var(--accent-yellow); outline-offset: -3px; }
+        .event-card-visual { position: relative; display: grid; height: 180px; place-items: center; overflow: hidden; background: linear-gradient(135deg, #163d33, #28715c 68%, #e1aa37); color: #fff; }
+        .event-card-visual img { width: 100%; height: 100%; object-fit: cover; }
+        .event-card-placeholder { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        .event-card-placeholder i { font-size: 42px; color: var(--accent-yellow); }
+        .event-date-badge { position: absolute; top: 14px; left: 14px; display: grid; min-width: 54px; padding: 7px 9px; border-radius: 10px; background: var(--accent-yellow); color: #163d33; text-align: center; box-shadow: 0 4px 12px rgba(0, 0, 0, .2); }
+        .event-date-badge span { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+        .event-date-badge strong { font-size: 21px; line-height: 1.1; }
+        .event-card-content { display: flex; flex: 1; flex-direction: column; padding: 20px; }
+        .event-card-content h3 { margin: 0 0 8px; }
+        .event-card-content .public-content-date { margin-bottom: 10px; }
+        .event-card-location { margin: 0 0 10px !important; color: var(--text-dark) !important; font-size: 13px !important; font-weight: 600; }
+        .event-card-summary { display: -webkit-box; margin: 0 0 16px !important; overflow: hidden; color: var(--text-muted); font-size: 14px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+        .event-card-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--primary-green); font-size: 13px; font-weight: 800; }
+        .event-details-dialog { position: fixed; inset: 0; width: min(720px, calc(100vw - 28px)); max-width: none; max-height: calc(100vh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid var(--border-color); border-radius: 18px; background: var(--surface-color); color: var(--text-dark); box-shadow: 0 24px 70px rgba(0, 0, 0, .32); }
+        .event-details-dialog::backdrop { background: rgba(8, 20, 17, .72); backdrop-filter: blur(5px); }
+        .event-details-dialog > img { display: block; width: 100%; max-height: 330px; object-fit: cover; }
+        .event-detail-body { padding: 28px; }
+        .event-detail-eyebrow { margin-bottom: 7px; color: var(--primary-green); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .event-detail-body h2 { margin: 0 42px 12px 0; color: var(--dark-green); font-size: clamp(24px, 4vw, 34px); line-height: 1.2; }
+        .event-detail-date { display: block; margin-bottom: 12px; color: var(--primary-green); font-weight: 700; }
+        .event-detail-location { margin: 0 0 18px !important; color: var(--text-dark) !important; font-weight: 700; }
+        .event-detail-description { margin: 0 !important; color: var(--text-muted); line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
+        .event-dialog-close { position: absolute; z-index: 1; top: 12px; right: 12px; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 50%; background: var(--surface-color); color: var(--text-dark); font-size: 24px; cursor: pointer; box-shadow: 0 2px 12px rgba(0, 0, 0, .18); }
+        [data-theme="dark"] .public-content-card { border-color: var(--border-color); background: var(--surface-color); }
+        [data-theme="dark"] .public-content-card h3 { color: var(--dark-green); }
+        [data-theme="dark"] .public-content-date { color: #a7d8c8; }
+        [data-theme="dark"] .public-content-location { color: var(--text-dark); }
+        [data-theme="dark"] .event-card-location,
+        [data-theme="dark"] .event-detail-location { color: var(--text-dark) !important; }
+        [data-theme="dark"] .event-card-cta,
+        [data-theme="dark"] .event-detail-eyebrow,
+        [data-theme="dark"] .event-detail-date { color: #a7d8c8; }
+
+        /* Footer */
+        .footer { background: var(--primary-green); padding: 35px 0 20px; color: white; margin-top: 40px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; text-align: left; }
+        .footer h2, .footer h3 { color: white; margin-bottom: 10px; }
+        .footer p { color: #e2e8f0; font-size: 14px; margin: 0 0 8px; }
+        .footer a { color: #fff; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+        .footer-socials { display: flex; gap: 14px; font-size: 22px; }
+        .footer-copy { border-top: 1px solid rgba(255,255,255,.25); padding-top: 16px; margin-top: 20px !important; text-align: center; }
+
+        /* Modals */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); align-items: center; justify-content: center; }
+        .modal-content { background-color: var(--surface-color); color: var(--text-dark); padding: 30px; border-radius: 8px; width: 400px; max-width: 90%; position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+        .modal-content h2 { margin-bottom: 20px; color: var(--dark-green); }
+        .modal-content input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
+        .close { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: #aaa; }
+        .close:hover { color: #000; }
+
+        /* --- NEW: PASSWORD TOGGLE STYLES --- */
+        .password-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .password-container input {
+            width: 100%;
+            padding: 12px;
+            padding-right: 40px; /* Make room for the eye icon */
+            margin-bottom: 0; /* Remove margin from input, handled by container */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+            font-size: 16px;
+        }
+        .toggle-password:hover {
+            color: var(--primary-green);
+        }
+
+        /* Contact Modal */
+        .contact-modal-wrapper { display: flex; background: var(--surface-color); width: 800px; max-width: 95%; border-radius: 8px; overflow: hidden; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin: auto; }
+        .contact-left { background-color: var(--primary-green); color: white; padding: 40px 30px; width: 40%; display: flex; flex-direction: column; justify-content: space-between; }
+        .contact-left h2 { font-size: 20px; letter-spacing: 1px; margin-bottom: 20px; color: white; text-transform: uppercase; }
+        .contact-icon-top { text-align: center; margin: 20px 0; }
+        .contact-icon-top i { font-size: 50px; border: 2px solid white; border-radius: 50%; padding: 15px; width: 90px; height: 90px; display: inline-flex; align-items: center; justify-content: center; }
+        .contact-details p { font-size: 13px; margin-bottom: 15px; display: flex; gap: 10px; color: white; line-height: 1.5; }
+        .contact-details i { margin-top: 4px; }
+        .contact-socials { margin-top: 30px; text-align: center; }
+        .contact-socials p { font-size: 13px; margin-bottom: 15px; color: white; }
+        .contact-socials .icons a { color: white; font-size: 18px; margin: 0 10px; text-decoration: none; border: 1px solid white; border-radius: 50%; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .contact-socials .icons a:hover { background: white; color: var(--primary-green); }
+        .contact-right { padding: 50px 40px; width: 60%; background: var(--surface-color); color: var(--text-dark); }
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-size: 13px; color: #777; margin-bottom: 5px; }
+        .input-group input, .input-group textarea { width: 100%; border: none; border-bottom: 1px solid var(--border-color); padding: 8px 0; font-size: 14px; color: var(--text-dark); background: transparent; outline: none; transition: border-color 0.3s; }
+        .input-group input:focus, .input-group textarea:focus { border-bottom: 1px solid var(--primary-green); }
+        .input-group textarea { resize: vertical; min-height: 80px; }
+        .submit-btn { background-color: var(--accent-yellow); color: var(--dark-green); border: none; padding: 12px 30px; font-weight: bold; font-size: 14px; border-radius: 4px; cursor: pointer; float: right; transition: background 0.3s; }
+        .submit-btn:hover { background-color: #e0a832; }
+
+        /* Auth Modals */
+        .auth-modal h2 { text-align: center; margin-bottom: 25px; }
+        .social-login { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+        .social-btn { width: 100%; padding: 10px; border: none; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; color: white; transition: opacity 0.3s; }
+        .social-btn:hover { opacity: 0.9; }
+        .fb-btn { background-color: #1877F2; }
+        .google-btn { background-color: #DB4437; }
+        .divider { display: flex; align-items: center; text-align: center; margin: 20px 0; color: #777; font-size: 13px; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #eee; }
+        .divider span { padding: 0 10px; }
+        .auth-switch { text-align: center; margin-top: 20px; font-size: 14px; color: #777; }
+        .auth-status { margin-top: 12px; color: var(--primary-green); font-size: 14px; line-height: 1.4; }
+        .auth-switch a { color: var(--primary-green); font-weight: bold; text-decoration: none; }
+        .auth-switch a:hover { text-decoration: underline; }
+
+        [data-theme="dark"] .section h2,
+        [data-theme="dark"] .card h3,
+        [data-theme="dark"] .modal-content h2 { color: var(--dark-green); }
+        [data-theme="dark"] .modal-content input { background: #111827; color: var(--text-dark); border-color: var(--border-color); }
+        [data-theme="dark"] .contact-right .input-group label,
+        [data-theme="dark"] .auth-demo-notice,
+        [data-theme="dark"] .auth-switch,
+        [data-theme="dark"] .divider { color: var(--text-muted); }
+        [data-theme="dark"] .divider::before,
+        [data-theme="dark"] .divider::after { border-color: var(--border-color); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav-flex { flex-wrap: wrap; }
+            .logo { font-size: 21px; }
+            .nav-links { gap: 18px; }
+            .auth-links { margin-left: 0; }
+        }
+        @media (max-width: 768px) {
+            .contact-modal-wrapper { flex-direction: column; }
+            .contact-left, .contact-right { width: 100%; }
+            .flex-row { flex-direction: column; }
+            .navbar { padding: 12px 0; }
+            .nav-flex { position: relative; gap: 8px; }
+            .nav-links { display: none; position: absolute; top: calc(100% + 12px); left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 16px; background: var(--surface-color); box-shadow: 0 8px 18px rgba(0,0,0,.15); border-radius: 8px; }
+            .nav-links.open { display: flex; }
+            .nav-links a { display: block; padding: 12px 4px; }
+            .menu-toggle { display: inline-flex; align-items: center; }
+            .nav-actions { margin-left: auto; gap: 6px; }
+            .auth-links { gap: 10px; }
+            .auth-btn.signup { padding: 7px 10px; }
+            .hero { height: 65vh; min-height: 390px; }
+            .hero h2 { font-size: clamp(32px, 8vw, 44px); }
+            .section { padding: 55px 0; }
+            .section h2 { font-size: 30px; }
+            .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .logo { max-width: 155px; font-size: 18px; line-height: 1.15; }
+            .nav-actions { gap: 2px; }
+            .auth-links { gap: 8px; font-size: 13px; }
+            .auth-btn.signup { padding: 6px 8px; }
+            .theme-toggle, .menu-toggle { padding: 6px; font-size: 16px; }
+            .hero { min-height: 360px; }
+            .hero p { font-size: 16px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 18px; }
+            .modal-content { padding: 25px 20px; }
+            .event-details-dialog { max-height: calc(100dvh - 24px); }
+            .event-detail-body { padding: 22px 18px; }
+            .contact-left, .contact-right { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <h1 class="logo">Hills Of Glory Mabalacat</h1>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" class="active" onclick="setActive(this)">Home</a></li>
+                <li><a href="#about" onclick="setActive(this)">About</a></li>
+                <li><a href="#services" onclick="setActive(this)">Services</a></li>
+                <li><a href="#upcoming-events" onclick="setActive(this)">Events</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="auth-links">
+                    <a href="#" onclick="openModal('loginModal'); return false;" class="auth-btn">Log In</a>
+                    <a href="#" onclick="openModal('signupModal'); return false;" class="auth-btn signup">Sign Up</a>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h2>Sharing Our Beliefs</h2>
+            <p>At <strong>Hills of Glory Mabalacat</strong>, we are committed to sharing God's love, spreading His Word, and bringing hope and faith to our community.</p>
+            <a href="#" onclick="openModal('contactModal')" class="btn-primary">JOIN US</a>
+        </div>
+    </header>
+
+    <!-- Brief Introduction -->
+    <section class="section" id="about">
+        <div class="container flex-row">
+            <div class="text-content">
+                <h2>A Brief Introduction</h2>
+                <p><strong>Welcome to Hills Of Glory Mabalacat</strong> – a community of believers dedicated to spreading love and hope to the world.</p>
+                <p>Our mission is to inspire and empower individuals to live a life full of purpose and faith.</p>
+            </div>
+            <div class="image-content">
+                <img src="images/congregation.jpg" alt="Church congregation" onerror="this.src='https://images.unsplash.com/photo-1438232992991-995b7058bbb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section bg-light" id="services">
+        <div class="container text-center">
+            <h2>Explore Our Services</h2>
+            <p>Discover the heart of our mission and what we have to offer to our community.</p>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <img src="images/prayer.jpg" alt="Prayer" onerror="this.src='https://images.unsplash.com/photo-1544427920-c49ccfb85579?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <h3>PRAYER ENCOUNTER</h3>
+                    <p>Come together in faith, worship, and prayer. Let us seek God's presence, find hope, and experience His power.</p>
+                    <p class="schedule">Every Tuesday | 6:30 PM</p>
+                </div>
+                <div class="card">
+                    <img src="images/youth.jpg" alt="Youth" onerror="this.src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <h3>PROTEGE SERVICE</h3>
+                    <p>A place for students and young professionals to come together, praise God, build meaningful friendships.</p>
+                    <p class="schedule">Every Thursday | 6:00 PM</p>
+                </div>
+                <div class="card">
+                    <img src="images/worship.jpg" alt="Worship" onerror="this.src='https://images.unsplash.com/photo-1478147427282-58a87a120781?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <h3>SUNDAY WORSHIP SERVICE</h3>
+                    <p>Join us every Sunday as we gather together in God's presence, lift our voices in praise.</p>
+                    <p class="schedule">1st Service — 8:00 AM<br>2nd Service — 10:45 AM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="upcoming-events">
+        <div class="container text-center">
+            <h2>Upcoming Church Events</h2>
+            <p>Join us for worship, fellowship, and community.</p>
+            <div class="public-content-grid" id="public-upcoming-events" aria-live="polite"></div>
+            <p class="content-status" id="public-events-status" role="status">Loading upcoming events...</p>
+        </div>
+    </section>
+
+    <dialog class="event-details-dialog" id="public-event-dialog" aria-labelledby="public-event-dialog-title">
+        <button class="event-dialog-close" id="public-event-dialog-close" type="button" aria-label="Close event details">&times;</button>
+        <img id="public-event-dialog-image" alt="" hidden>
+        <div class="event-detail-body">
+            <p class="event-detail-eyebrow">Hills of Glory · Event details</p>
+            <h2 id="public-event-dialog-title"></h2>
+            <time class="event-detail-date" id="public-event-dialog-date"></time>
+            <p class="event-detail-location" id="public-event-dialog-location" hidden></p>
+            <p class="event-detail-description" id="public-event-dialog-description" hidden></p>
+        </div>
+    </dialog>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h2>Hills Of Glory Mabalacat</h2>
+                    <p>Encounter &bull; Grow &bull; Serve</p>
+                </div>
+                <div>
+                    <h3>Visit or contact us</h3>
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Mc Arthur Highway, Mabiga, Mabalacat City, Pampanga</p>
+                    <p><i class="fas fa-phone-alt" aria-hidden="true"></i> <a href="tel:+63454578277">(045) 457-8277</a></p>
+                    <p><i class="far fa-envelope" aria-hidden="true"></i> <a href="mailto:hillsofglory.mabalacatcity@gmail.com">hillsofglory.mabalacatcity@gmail.com</a></p>
+                </div>
+                <div>
+                    <h3>Follow us</h3>
+                    <div class="footer-socials">
+                        <a href="https://www.facebook.com/hillsofglorymabalacat" target="_blank" rel="noopener noreferrer" aria-label="Hills of Glory on Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a href="https://www.instagram.com/hillsofglorymabalacat/" target="_blank" rel="noopener noreferrer" aria-label="Hills of Glory on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-copy">&copy; 2026 Hills Of Glory Mabalacat. Created with <i class="fas fa-heart" style="color:var(--accent-yellow);" aria-hidden="true"></i></p>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Welcome Back</h2>
+
+            <form id="login-form">
+                <input type="email" name="email" placeholder="Email Address" required>
+                
+                <!-- PASSWORD TOGGLE ADDED HERE -->
+                <div class="password-container">
+                    <input type="password" name="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+                    <i class="far fa-eye toggle-password" onclick="togglePassword('loginPassword', this)"></i>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Login</button>
+            </form>
+
+            <div class="auth-switch">
+                <a href="#" onclick="switchModal('loginModal', 'passwordRecoveryModal')">Forgot password?</a>
+            </div>
+            <div class="auth-switch">
+                Don't have an account? <a href="#" onclick="switchModal('loginModal', 'signupModal')">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Create an Account</h2>
+
+            <form id="signup-form">
+                <input type="text" name="fullname" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="contactNumber" placeholder="Contact Number" autocomplete="tel" inputmode="tel" required>
+                
+                <!-- PASSWORD TOGGLE ADDED HERE -->
+                <div class="password-container">
+                    <input type="password" name="password" id="signupPassword" placeholder="Password (at least 8 characters)" autocomplete="new-password" minlength="8" required>
+                    <i class="far fa-eye toggle-password" onclick="togglePassword('signupPassword', this)"></i>
+                </div>
+                <div class="password-container">
+                    <input type="password" name="confirmPassword" id="signupConfirmPassword" placeholder="Confirm Password" autocomplete="new-password" minlength="8" required>
+                    <i class="far fa-eye toggle-password" onclick="togglePassword('signupConfirmPassword', this)"></i>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Create Account</button>
+            </form>
+
+            <div class="auth-switch">
+                Already have an account? <a href="#" onclick="switchModal('signupModal', 'loginModal')">Log In</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="passwordRecoveryModal" class="modal">
+        <div class="modal-content auth-modal">
+            <span class="close" onclick="closeModal('passwordRecoveryModal')">&times;</span>
+            <h2>Reset your password</h2>
+            <form id="recovery-request-form">
+                <p class="auth-demo-notice">Enter your registered email to receive a one-time recovery code.</p>
+                <input type="email" name="email" placeholder="Registered email address" autocomplete="email" required>
+                <button type="submit" class="btn-primary full-width">Send recovery code</button>
+            </form>
+            <form id="recovery-verify-form" hidden>
+                <p class="auth-demo-notice">Enter the 6-digit code sent to <strong id="recovery-email-label"></strong>.</p>
+                <input type="text" name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" required>
+                <div class="password-container">
+                    <input type="password" name="password" id="recoveryPassword" placeholder="New password (at least 8 characters)" autocomplete="new-password" minlength="8" required>
+                    <i class="far fa-eye toggle-password" onclick="togglePassword('recoveryPassword', this)"></i>
+                </div>
+                <div class="password-container">
+                    <input type="password" name="confirmPassword" id="recoveryConfirmPassword" placeholder="Confirm new password" autocomplete="new-password" minlength="8" required>
+                    <i class="far fa-eye toggle-password" onclick="togglePassword('recoveryConfirmPassword', this)"></i>
+                </div>
+                <button type="submit" class="btn-primary full-width">Verify code and change password</button>
+            </form>
+            <p class="auth-status" id="recovery-status" role="status" aria-live="polite"></p>
+            <div class="auth-switch">
+                <a href="#" onclick="switchModal('passwordRecoveryModal', 'loginModal')">Back to login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT / JOIN US MODAL -->
+    <div id="contactModal" class="modal contact-modal">
+        <div class="contact-modal-wrapper">
+            <span class="close" onclick="closeModal('contactModal')">&times;</span>
+            
+            <div class="contact-left">
+                <h2>CONTACT INFORMATION</h2>
+                <div class="contact-icon-top">
+                    <i class="fas fa-church"></i>
+                </div>
+                <div class="contact-details">
+                    <p><i class="fas fa-phone"></i> (045) 457-8277</p>
+                    <p><i class="fas fa-envelope"></i> hillsofglory.mabalacatcity@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Mc Arthur Highway, Mabiga, Mabalacat City, Pampanga</p>
+                </div>
+                <div class="contact-socials">
+                    <p>write us or contact us on our social media</p>
+                    <div class="icons">
+                        <a href="https://www.facebook.com/hillsofglorymabalacat" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/hillsofglorymabalacat/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-right">
+                <form action="#" method="POST">
+                    <div class="input-group">
+                        <label>Your name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Your email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Subject</label>
+                        <input type="text" name="subject" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Your message (optional)</label>
+                        <textarea name="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">SUBMIT</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="church-content.js"></script>
+    <script>
+        // --- MODAL LOGIC ---
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+        function switchModal(closeId, openId) {
+            closeModal(closeId);
+            setTimeout(() => { openModal(openId); }, 150); 
+        }
+
+        // --- NAVIGATION COLOR LOGIC ---
+        function setActive(element) {
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            element.classList.add('active');
+            document.getElementById('nav-links').classList.remove('open');
+            document.getElementById('menu-toggle').setAttribute('aria-expanded', 'false');
+            document.getElementById('menu-toggle').setAttribute('aria-label', 'Open navigation menu');
+        }
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const savedTheme = localStorage.getItem('hillsOfGloryTheme') || localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeIcon.classList.toggle('fa-sun', savedTheme === 'dark');
+        themeIcon.classList.toggle('fa-moon', savedTheme !== 'dark');
+        themeToggle.setAttribute('aria-label', savedTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', nextTheme);
+            localStorage.setItem('hillsOfGloryTheme', nextTheme);
+            localStorage.setItem('theme', nextTheme);
+            themeIcon.classList.toggle('fa-sun', nextTheme === 'dark');
+            themeIcon.classList.toggle('fa-moon', nextTheme !== 'dark');
+            themeToggle.setAttribute('aria-label', nextTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        });
+
+        const menuToggle = document.getElementById('menu-toggle');
+        menuToggle.addEventListener('click', () => {
+            const isOpen = document.getElementById('nav-links').classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        });
+
+        // --- PASSWORD TOGGLE LOGIC ---
+        function togglePassword(inputId, icon) {
+            const input = document.getElementById(inputId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function showAuthMessage(form, message) {
+            let status = form.querySelector('.auth-status');
+            if (!status) {
+                status = document.createElement('p');
+                status.className = 'auth-status';
+                status.setAttribute('role', 'status');
+                form.appendChild(status);
+            }
+            status.textContent = message;
+        }
+
+        function requireSupabase(form) {
+            if (window.hogSupabaseClient) return window.hogSupabaseClient;
+            showAuthMessage(form, 'Supabase is not configured. Add your project URL and public anon key to supabase-config.js.');
+            return null;
+        }
+
+        function getAuthErrorMessage(error, action) {
+            const code = String(error && (error.code || '')).toLowerCase();
+            const status = error && error.status;
+            const message = String(error && (error.message || '')).toLowerCase();
+            if (
+                status === 429 ||
+                code === 'over_email_send_rate_limit' ||
+                code === 'rate_limit_exceeded' ||
+                message.includes('email rate limit') ||
+                message.includes('rate limit exceeded') ||
+                message.includes('too many requests')
+            ) {
+                return 'Email sending is temporarily limited. Please wait a few minutes before trying again.';
+            }
+            if (action === 'signup' && code === 'user_already_exists') {
+                return 'An account with this email already exists. Please log in instead.';
+            }
+            return error && error.message
+                ? error.message
+                : 'The request could not be completed. Please try again.';
+        }
+
+        async function runSingleSubmit(form, submitButton, operation) {
+            submitButton.disabled = true;
+            try {
+                await operation();
+            } finally {
+                submitButton.disabled = false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const eventDialog = document.getElementById('public-event-dialog');
+            document.getElementById('public-event-dialog-close').addEventListener('click', () => eventDialog.close());
+            eventDialog.addEventListener('click', event => {
+                if (event.target === eventDialog) eventDialog.close();
+            });
+
+            if (window.hogSupabaseClient) {
+                const client = window.hogSupabaseClient;
+                window.hogChurchContent.loadPublicContent(client);
+                window.setInterval(() => window.hogChurchContent.loadPublicContent(client), 60_000);
+            } else {
+                document.getElementById('public-events-status').textContent =
+                    'Upcoming events are unavailable because Supabase is not configured.';
+            }
+            const authState = new URLSearchParams(window.location.search).get('auth');
+            if (authState === 'setup' || authState === 'session') {
+                openModal('loginModal');
+                showAuthMessage(
+                    document.getElementById('login-form'),
+                    authState === 'setup'
+                        ? 'Supabase is not configured. Add your project URL and public anon key to supabase-config.js.'
+                        : 'Your sign-in session could not be checked. Please log in again.'
+                );
+            }
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const client = requireSupabase(form);
+            if (!client) return;
+
+            const fullname = form.elements.fullname.value.trim();
+            const email = form.elements.email.value.trim().toLowerCase();
+            const contactNumber = form.elements.contactNumber.value.trim();
+            const password = form.elements.password.value;
+            const confirmPassword = form.elements.confirmPassword.value;
+            if (password !== confirmPassword) {
+                showAuthMessage(form, 'The passwords do not match.');
+                return;
+            }
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            await runSingleSubmit(form, submitButton, async () => {
+                const { data, error } = await client.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: { full_name: fullname, contact_number: contactNumber },
+                        emailRedirectTo: new URL('dashboard.html', window.location.href).href
+                    }
+                });
+                if (error) {
+                    console.error('Supabase sign-up failed:', error);
+                    showAuthMessage(form, getAuthErrorMessage(error, 'signup'));
+                    return;
+                }
+                if (data.session) {
+                    window.location.href = 'dashboard.html';
+                    return;
+                }
+                showAuthMessage(form, 'Account created. Check your email to confirm your account, then log in.');
+            });
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const client = requireSupabase(form);
+            if (!client) return;
+
+            const email = form.elements.email.value.trim().toLowerCase();
+            const password = form.elements.password.value;
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            await runSingleSubmit(form, submitButton, async () => {
+                const { error } = await client.auth.signInWithPassword({ email, password });
+                if (error) {
+                    console.error('Supabase sign-in failed:', error);
+                    showAuthMessage(form, getAuthErrorMessage(error, 'login'));
+                    return;
+                }
+                window.location.href = 'dashboard.html';
+            });
+        });
+
+        document.querySelectorAll('[data-oauth-provider]').forEach(button => {
+            button.addEventListener('click', async () => {
+                const form = button.closest('.auth-modal').querySelector('#login-form, #signup-form');
+                const client = requireSupabase(form);
+                if (!client) return;
+
+                const provider = button.getAttribute('data-oauth-provider');
+                button.disabled = true;
+                const { error } = await client.auth.signInWithOAuth({
+                    provider,
+                    options: {
+                        redirectTo: new URL('dashboard.html', window.location.href).href
+                    }
+                });
+                if (error) {
+                    console.error(`Supabase ${provider} sign-in failed:`, error);
+                    showAuthMessage(form, error.message);
+                    button.disabled = false;
+                }
+            });
+        });
+
+        let recoveryEmail = '';
+        let recoveryVerified = false;
+        const recoveryRequestForm = document.getElementById('recovery-request-form');
+        const recoveryVerifyForm = document.getElementById('recovery-verify-form');
+        const recoveryStatus = document.getElementById('recovery-status');
+
+        recoveryRequestForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            const client = requireSupabase(recoveryRequestForm);
+            if (!client) return;
+
+            recoveryEmail = recoveryRequestForm.elements.email.value.trim().toLowerCase();
+            recoveryVerified = false;
+            const submitButton = recoveryRequestForm.querySelector('button[type="submit"]');
+
+            await runSingleSubmit(recoveryRequestForm, submitButton, async () => {
+                const { error } = await client.auth.resetPasswordForEmail(recoveryEmail, {
+                    redirectTo: new URL('index.html', window.location.href).href
+                });
+                if (error) {
+                    console.error('Supabase password recovery request failed:', error);
+                    recoveryStatus.textContent = getAuthErrorMessage(error, 'recovery');
+                    return;
+                }
+                document.getElementById('recovery-email-label').textContent = recoveryEmail;
+                recoveryRequestForm.hidden = true;
+                recoveryVerifyForm.hidden = false;
+                recoveryStatus.textContent = 'A recovery code was sent if that email is registered.';
+            });
+        });
+
+        recoveryVerifyForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            const client = requireSupabase(recoveryVerifyForm);
+            if (!client) return;
+
+            const token = recoveryVerifyForm.elements.token.value.trim();
+            const password = recoveryVerifyForm.elements.password.value;
+            const confirmPassword = recoveryVerifyForm.elements.confirmPassword.value;
+            if (password !== confirmPassword) {
+                recoveryStatus.textContent = 'The passwords do not match.';
+                return;
+            }
+
+            if (!recoveryVerified) {
+                const { error: verifyError } = await client.auth.verifyOtp({
+                    email: recoveryEmail,
+                    token,
+                    type: 'recovery'
+                });
+                if (verifyError) {
+                    console.error('Supabase recovery code verification failed:', verifyError);
+                    recoveryStatus.textContent = verifyError.message;
+                    return;
+                }
+                recoveryVerified = true;
+            }
+
+            const { error: updateError } = await client.auth.updateUser({ password });
+            if (updateError) {
+                console.error('Supabase password update failed:', updateError);
+                recoveryStatus.textContent = updateError.message;
+                return;
+            }
+            const { error: signOutError } = await client.auth.signOut();
+            if (signOutError) {
+                console.error('Password changed, but sign-out failed:', signOutError);
+                recoveryStatus.textContent = 'Your password changed, but sign-out failed. Please sign out before sharing this device.';
+                return;
+            }
+            recoveryStatus.textContent = 'Password changed. You can now log in with your new password.';
+            recoveryVerified = false;
+            recoveryVerifyForm.reset();
+            recoveryVerifyForm.hidden = true;
+            recoveryRequestForm.hidden = false;
+        });
+
+    </script>
+</body>
+</html>

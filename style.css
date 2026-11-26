@@ -1,0 +1,189 @@
+/* --- THEME VARIABLES --- */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --text-muted: #4a5568;
+    --nav-bg: #ffffff;
+    --card-bg: #ffffff;
+    --section-bg: #f8f9fa;
+    --border-color: #eeeeee;
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --text-color: #e2e8f0;
+    --text-muted: #94a3b8;
+    --nav-bg: #1e293b;
+    --card-bg: #1e293b;
+    --section-bg: #1a2332;
+    --border-color: #334155;
+    --primary-color: #3b82f6;
+    --primary-hover: #60a5fa;
+}
+
+/* Basic Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; transition: background-color 0.3s, color 0.3s; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Top Bar - STICKY */
+.top-bar { 
+    background: var(--section-bg); 
+    font-size: 13px; 
+    padding: 8px 0; 
+    border-bottom: 1px solid var(--border-color); 
+    transition: background 0.3s;
+    position: sticky;
+    top: 0;
+    z-index: 101;
+}
+
+.top-flex { display: flex; justify-content: space-between; align-items: center; }
+.contact-info span { margin-right: 15px; color: var(--text-muted); }
+.contact-info i { color: var(--primary-color); }
+.social-links { display: flex; align-items: center; gap: 15px; }
+.social-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+.social-links a:hover { color: var(--primary-color); }
+.auth-btn { color: var(--primary-color); font-weight: bold; text-decoration: none; }
+.auth-btn.signup { background: var(--primary-color); color: #fff; padding: 4px 10px; border-radius: 4px; }
+
+/* SIGN UP HOVER EFFECT */
+.auth-btn.signup:hover {
+    background: #1e40af; 
+    color: #ffffff;      
+    transform: translateY(-1px); 
+}
+
+.theme-btn { background: none; border: none; color: var(--text-color); cursor: pointer; font-size: 16px; padding: 5px; border-radius: 50%; transition: background 0.3s; }
+.theme-btn:hover { background: var(--border-color); }
+
+/* Navigation */
+.navbar { background: var(--nav-bg); padding: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 37px; z-index: 100; transition: background 0.3s; }
+.nav-flex { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: 800; color: var(--text-color); }
+.nav-links { list-style: none; display: flex; gap: 30px; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+
+/* Hero Section */
+.hero { position: relative; height: 80vh; background: url('images/building.jpg') center/cover no-repeat; display: flex; align-items: center; color: white; }
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); }
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero h2 { font-size: 48px; margin-bottom: 20px; font-weight: 700; }
+.hero p { font-size: 18px; margin-bottom: 30px; line-height: 1.8; }
+
+.btn-primary { display: inline-block; background: var(--primary-color); color: white; padding: 12px 30px; text-decoration: none; font-weight: bold; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; }
+.btn-primary:hover { background: var(--primary-hover); }
+.full-width { width: 100%; }
+
+/* Sections */
+.section { padding: 80px 0; transition: background 0.3s; }
+.bg-light { background: var(--section-bg); }
+.text-center { text-align: center; }
+.section h2 { font-size: 36px; margin-bottom: 20px; color: var(--text-color); }
+.section p { color: var(--text-muted); margin-bottom: 40px; }
+
+/* Flex Row (Introduction) */
+.flex-row { display: flex; align-items: center; gap: 50px; }
+.text-content, .image-content { flex: 1; }
+.image-content img { width: 100%; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+/* Grids */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+/* Cards */
+.card { background: var(--card-bg); padding-bottom: 20px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: left; transition: transform 0.3s, background 0.3s; }
+.card:hover { transform: translateY(-5px); }
+.card img { width: 100%; height: 200px; object-fit: cover; margin-bottom: 15px; }
+.card h3 { padding: 0 20px; font-size: 18px; margin-bottom: 10px; color: var(--text-color); }
+.card p { padding: 0 20px; font-size: 14px; margin-bottom: 15px; }
+.card .schedule { font-weight: bold; color: var(--text-color); font-style: italic; }
+
+/* Devotional Cards */
+.devotional-card { padding: 20px; border-left: 4px solid var(--primary-color); }
+.devotional-card h3 { padding: 0; margin-bottom: 10px; }
+.devotional-card p { padding: 0; }
+.devotional-card .author { display: block; margin-top: 15px; color: var(--text-muted); font-size: 12px; font-style: italic; }
+
+/* Footer */
+.footer { background: var(--nav-bg); padding: 30px 0; border-top: 1px solid var(--border-color); margin-top: 40px; }
+.footer p { color: var(--text-muted); font-size: 14px; }
+
+/* Modals */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+.modal-content { background-color: var(--card-bg); padding: 30px; border-radius: 8px; width: 400px; max-width: 90%; position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+.modal-content h2 { margin-bottom: 20px; color: var(--text-color); }
+.modal-content input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-color); color: var(--text-color); }
+.close { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: var(--text-muted); }
+.close:hover { color: var(--text-color); }
+
+/* --- NEW AUTH MODAL STYLES --- */
+.auth-modal h2 { text-align: center; margin-bottom: 25px; }
+.social-login { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.social-btn { width: 100%; padding: 10px; border: none; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; color: white; transition: opacity 0.3s; }
+.social-btn:hover { opacity: 0.9; }
+.fb-btn { background-color: #1877F2; }
+.google-btn { background-color: #DB4437; }
+.divider { display: flex; align-items: center; text-align: center; margin: 20px 0; color: var(--text-muted); font-size: 13px; }
+.divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
+.divider span { padding: 0 10px; }
+.auth-demo-notice { margin: 0 0 12px; color: var(--text-muted); font-size: 12px; text-align: center; }
+.auth-switch { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+.auth-switch a { color: var(--primary-color); font-weight: bold; text-decoration: none; }
+.auth-switch a:hover { text-decoration: underline; }
+
+/* --- CONTACT MODAL STYLES --- */
+.contact-modal-wrapper { display: flex; background: #fff; width: 800px; max-width: 95%; border-radius: 8px; overflow: hidden; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin: auto; }
+.contact-left { background-color: #43c59e; color: white; padding: 40px 30px; width: 40%; display: flex; flex-direction: column; justify-content: space-between; }
+.contact-left h2 { font-size: 20px; letter-spacing: 1px; margin-bottom: 20px; color: white; text-transform: uppercase; }
+.contact-icon-top { text-align: center; margin: 20px 0; }
+.contact-icon-top i { font-size: 50px; border: 2px solid white; border-radius: 50%; padding: 15px; width: 90px; height: 90px; display: inline-flex; align-items: center; justify-content: center; }
+.contact-details p { font-size: 13px; margin-bottom: 15px; display: flex; gap: 10px; color: white; line-height: 1.5; }
+.contact-details i { margin-top: 4px; }
+.contact-socials { margin-top: 30px; text-align: center; }
+.contact-socials p { font-size: 13px; margin-bottom: 15px; color: white; }
+.contact-socials .icons a { color: white; font-size: 18px; margin: 0 10px; text-decoration: none; border: 1px solid white; border-radius: 50%; width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; transition: 0.3s; }
+.contact-socials .icons a:hover { background: white; color: #43c59e; }
+.contact-right { padding: 50px 40px; width: 60%; background: #fff; color: #333; }
+.input-group { margin-bottom: 25px; }
+.input-group label { display: block; font-size: 13px; color: #777; margin-bottom: 5px; }
+.input-group input, .input-group textarea { width: 100%; border: none; border-bottom: 1px solid #ccc; padding: 8px 0; font-size: 14px; color: #333; background: transparent; outline: none; transition: border-color 0.3s; }
+.input-group input:focus, .input-group textarea:focus { border-bottom: 1px solid #43c59e; }
+.input-group textarea { resize: vertical; min-height: 80px; }
+.submit-btn { background-color: #3b82f6; color: white; border: none; padding: 12px 30px; font-weight: bold; font-size: 14px; border-radius: 4px; cursor: pointer; float: right; transition: background 0.3s; }
+.submit-btn:hover { background-color: #2563eb; }
+
+@media (max-width: 768px) {
+    .contact-modal-wrapper { flex-direction: column; }
+    .contact-left, .contact-right { width: 100%; }
+    .contact-left { padding: 30px 20px; }
+    .contact-right { padding: 30px 20px; }
+}
+
+/* --- NOTIFICATION BANNER STYLES --- */
+.notification {
+    display: none;
+    position: fixed;
+    top: 80px; 
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    animation: slideDown 0.5s ease-out;
+}
+
+.notification.success { background-color: #10b981; display: block; }
+.notification.error { background-color: #ef4444; display: block; }
+
+@keyframes slideDown {
+    from { top: -50px; opacity: 0; }
+    to { top: 80px; opacity: 1; }
+}
